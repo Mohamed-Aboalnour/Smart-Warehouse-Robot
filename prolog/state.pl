@@ -3,8 +3,6 @@
 :- use_module(world).
 :- use_module(library(pairs)).
 
-% state(RobotLocation, Carrying, ProductLocations)
-% A product at shipping is delivered. A carried product has location carried.
 initial_state(State) :-
     initial_state(start, State).
 
@@ -12,7 +10,7 @@ initial_state(Robot, state(Robot, none, Locations)) :-
     place(Robot),
     findall(P-L, storage(P, L), Locations).
 
-% Keep the product list in a fixed order to compare states reliably.
+
 valid_state(state(Robot, Carrying, Locations)) :-
     ground(state(Robot, Carrying, Locations)),
     place(Robot),
@@ -29,7 +27,7 @@ valid_position(_-Location) :- place(Location).
 valid_carrying(none, []).
 valid_carrying(Product, [Product]) :- product(Product).
 
-% The requested product must be at the shipping area.
+
 goal(State, Product) :-
     valid_state(State),
     State = state(_, _, Locations),

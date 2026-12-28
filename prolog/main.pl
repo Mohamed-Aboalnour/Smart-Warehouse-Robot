@@ -3,12 +3,10 @@
 :- use_module(actions).
 :- use_module(planner).
 
-% Convenient query for the default initial warehouse state.
 deliver(Product, Plan) :-
     initial_state(State),
     plan(State, Product, Plan).
 
-% Print the complete plan in execution order.
 show_plan(State, Product) :-
     plan_result(State, Product, Result),
     ( Result = found(Plan) ->

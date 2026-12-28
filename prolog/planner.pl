@@ -5,11 +5,11 @@
 :- use_module(actions).
 :- use_module(library(pairs)).
 
-% Find the shortest plan for a requested product.
+
 plan(State, Product, Plan) :-
     plan_result(State, Product, found(Plan)).
 
-% Distinguish an invalid request from an unreachable goal.
+
 plan_result(State, Product, Result) :-
     ( \+ valid_state(State) ->
         Outcome = invalid_state
@@ -19,7 +19,7 @@ plan_result(State, Product, Result) :-
     ),
     Result = Outcome.
 
-% Breadth-first search: an empty queue means no reachable goal exists.
+
 bfs([], _, _, no_path).
 bfs([State-ReversedPlan|_], _, Product, found(Plan)) :-
     goal(State, Product),

@@ -5,7 +5,6 @@
 
 :- dynamic closed_route/2.
 
-% Warehouse locations and the products stored there initially.
 place(start).
 place(shelf_a).
 place(shelf_b).
@@ -20,7 +19,6 @@ storage(product_a, shelf_a).
 storage(product_b, shelf_b).
 storage(product_c, shelf_c).
 
-% Each route is stored once, but can be used in both directions.
 route(start, shelf_a).
 route(start, shelf_b).
 route(shelf_a, shipping).
@@ -35,7 +33,6 @@ connected(A, B) :-
     \+ closed_route(A, B),
     \+ closed_route(B, A).
 
-% Temporarily close a route to simulate an obstacle.
 close_route(A, B) :-
     ground(A-B),
     connected(A, B),
